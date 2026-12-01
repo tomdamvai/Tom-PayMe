@@ -1,1 +1,36 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>VIB PayMe</title>
+  <style>
+    body { font-family: -apple-system, sans-serif; background: #111; color: #fff; margin: 0; padding: 24px; display: flex; flex-direction: column; align-items: center; }
+    .row { display: flex; gap: 10px; width: 100%; max-width: 340px; margin-bottom: 20px; }
+    input { flex: 1; font-size: 22px; padding: 12px 14px; border-radius: 12px; border: none; background: #222; color: #fff; outline: none; }
+    button { font-size: 17px; font-weight: 600; padding: 0 20px; border-radius: 12px; border: none; background: #ff7301; color: #fff; cursor: pointer; }
+    img { width: 100%; max-width: 340px; border-radius: 16px; background: #fff; display: none; }
+  </style>
+</head>
+<body>
+  <div class="row">
+    <input id="amt" type="number" inputmode="decimal" placeholder="Amount (e.g. 50)" autofocus />
+    <button onclick="gen()">QR</button>
+  </div>
+  <img id="qr" alt="VietQR" />
+  <script>
+    const input = document.getElementById('amt');
+    input.addEventListener('keypress', e => { if (e.key === 'Enter') gen(); });
+    function gen() {
+      let val = parseFloat(input.value);
+      if (!val || val <= 0) return;
+      if (val < 1000) val = Math.round(val * 1000);
+      const url = `https://img.vietqr.io/image/970441-001002295-print.png?amount=${val}&addInfo=minh%20xin%20nho&accountName=HO%20MINH%20PHU%20CUONG`;
+      const img = document.getElementById('qr');
+      img.src = url;
+      img.style.display = 'block';
+      input.blur();
+    }
+  </script>
+</body>
+</html>
